@@ -2,4 +2,5 @@ Welcome to the Datcord wiki!
 
 ## Design Documents
 
-[MVP List](https://github.com/linb1/Datcord/wiki/MVP-List)
+- [MVP List](https://github.com/linb1/Datcord/wiki/MVP-List)
+- [Schema](https://github.com/linb1/Datcord/wiki/Schema)
