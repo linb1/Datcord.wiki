@@ -6,7 +6,7 @@ Datcord, a clone of [Discord](https://discord.com/), is a social messaging platf
 
 - Users that are not signed in will land on the splash page
 - Users will have the option to sign up with a new account, sign in with an existing account, or use a demo account to sign in
-- User will error out if they put invalid information during sign up
+- User will error out if they put invalid information during sign up, which will be indicated by red text
 - User will be able to go to their profile and sign out
 
 ### 3. Servers (3 days)
