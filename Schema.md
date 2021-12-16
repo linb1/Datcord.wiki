@@ -11,17 +11,27 @@ tbd
 | `created_at`  | datetime  | not null  |
 | `updated_at`  | datetime  | not null  |
 
-## `server`
+- index on `username`
+- index on `email, unique: true`
+- index on `session_token, unique: true`
+- `username` minimum length: 2 characters
+- password (for `password_digest`) minimum length: 6 characters
+
+## `servers`
 
 |column name   |  data type |  details |
 |---|---|---|
 | `id`  | integer  | not null, primary key  |
-| `owner_id`  | string  | not null, indexed, foreign key  |
+| `owner_id`  | integer  | not null, indexed, foreign key  |
 | `name`  | string  | not null, indexed  |
 | `created_at`  | datetime  | not null  |
 | `updated_at`  | datetime  | not null  |
 
-## `channel`
+- index on `owner_id`
+- `owner_id` references `users`
+- index on `name`
+
+## `channels`
 
 |column name   |  data type |  details |
 |---|---|---|
@@ -31,7 +41,10 @@ tbd
 | `created_at`  | datetime  | not null  |
 | `updated_at`  | datetime  | not null  |
 
-## `friendship`
+- index on `server_id`
+- `server_id` references `servers`
+
+## `direct_messages`
 
 |column name   |  data type |  details |
 |---|---|---|
@@ -40,6 +53,29 @@ tbd
 | `friend_id`  | integer  | not null, indexed, foreign key  |
 | `created_at`  | datetime  | not null  |
 | `updated_at`  | datetime  | not null  |
+
+- index on `user_id`
+- `user_id` references `users`
+- index on `friend_id`
+- `friend_id` references `users`
+
+## `messages`
+
+|column name   |  data type |  details |
+|---|---|---|
+| `id`  | integer  | not null, primary key  |
+| `sender_id`  | integer  | not null, indexed, foreign key  |
+| `chat_id`  | integer  | not null, indexed, foreign key  |
+| `chat_type`  | string  | not null  |
+| `body`  | string  | not null  |
+| `created_at`  | datetime  | not null  |
+| `updated_at`  | datetime  | not null  |
+
+- index on `sender_id`
+- `sender_id` references `users`
+- index on `chat_id`
+- `chat_id` references `channels` or `direct_messages`
+- `chat_type` values will be "channel" or "direct_message" (polymorphic association)
 
 ## `membership`
 
@@ -51,27 +87,26 @@ tbd
 | `created_at`  | datetime  | not null  |
 | `updated_at`  | datetime  | not null  |
 
-## `messages`
+- index on `user_id`
+- `user_id` references `users`
+- index on `server_id`
+- `server_id` references `servers`
+
+## `friendship`
 
 |column name   |  data type |  details |
 |---|---|---|
 | `id`  | integer  | not null, primary key  |
-| `sender_id`  | integer  | not null, indexed, foreign key  |
-| `chat_id`  | integer  | not null, indexed, foreign key  |
-| `chat_type`  | string  | not null  |
-| `body`  | string  | not null  |
+| `user_id`  | integer  | not null, indexed, foreign key  |
+| `friend_id`  | integer  | not null, indexed, foreign key  |
 | `created_at`  | datetime  | not null  |
 | `updated_at`  | datetime  | not null  |
 
-## `messages`
+- index on `user_id`
+- `user_id` references `users`
+- index on `friend_id`
+- `friend_id` references `users`
+- index on `[:user_id, :friend_id], unique: true`
 
-|column name   |  data type |  details |
-|---|---|---|
-| `id`  | integer  | not null, primary key  |
-| `sender_id`  | integer  | not null, indexed, foreign key  |
-| `chat_id`  | integer  | not null, indexed, foreign key  |
-| `chat_type`  | string  | not null  |
-| `body`  | string  | not null  |
-| `created_at`  | datetime  | not null  |
-| `updated_at`  | datetime  | not null  |
+
 
