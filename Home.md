@@ -4,3 +4,4 @@ Welcome to the Datcord wiki!
 
 - [MVP List](https://github.com/linb1/Datcord/wiki/MVP-List)
 - [Schema](https://github.com/linb1/Datcord/wiki/Schema)
+- [Backend Routes](https://github.com/linb1/Datcord/wiki/Backend-Routes)
