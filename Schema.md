@@ -59,6 +59,7 @@
 - `user_id` references `users`
 - index on `friend_id`
 - `friend_id` references `users`
+- index on `[:user_id, :friend_id], unique: true`
 
 ## `messages`
 
@@ -66,8 +67,8 @@
 |---|---|---|
 | `id`  | integer  | not null, primary key  |
 | `sender_id`  | integer  | not null, indexed, foreign key  |
-| `chat_id`  | integer  | not null, indexed, foreign key  |
-| `chat_type`  | string  | not null  |
+| `chattable_id`  | integer  | not null, indexed, foreign key  |
+| `chattable_type`  | string  | not null  |
 | `body`  | string  | not null  |
 | `created_at`  | datetime  | not null  |
 | `updated_at`  | datetime  | not null  |
@@ -75,8 +76,8 @@
 - index on `sender_id`
 - `sender_id` references `users`
 - index on `chat_id`
-- `chat_id` references `channels` or `direct_messages`
-- `chat_type` values will be "channel" or "direct_message" (polymorphic association)
+- `chattable_id` references `channels` or `direct_messages`
+- `chattable_type` values will be "channel" or "direct_message" (polymorphic association)
 
 ## `membership`
 
@@ -92,6 +93,7 @@
 - `user_id` references `users`
 - index on `server_id`
 - `server_id` references `servers`
+- index on `[:user_id, :server_id], unique: true`
 
 ## `friendship`
 
