@@ -26,7 +26,7 @@
 ### `channels`
 - `POST /api/channels` creates a new channel
 - `GET /api/channels/:id` returns the channel, its messages
-- `UPDATE /api/channels/:id` edits the channel's name
+- `PATCH /api/channels/:id` edits the channel's name
 - `DELETE /api/channels/:id` deletes the channel and all of its messages
 
 
