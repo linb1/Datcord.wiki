@@ -1,4 +1,3 @@
-tbd
 
 ## Organization for Frontend Components:
 
