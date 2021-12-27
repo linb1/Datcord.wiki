@@ -1,5 +1,5 @@
 
-```json
+```
 {
     entities: {
         users: {
