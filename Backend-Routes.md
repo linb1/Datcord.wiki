@@ -46,3 +46,7 @@
 ### `memberships`
 - `POST /api/memberships` - adds a new member to the server
 - `DELETE /api/memberships/:id` - removes a member from the server
+
+### `friendships`
+- `POST /api/friendships` - adds a new friend to the user
+- `DELETE /api/friendships/:id` - removes a friend from the user
