@@ -28,7 +28,7 @@ the `ServerNav` and `Server` components will not be rendered for `/`, `/signup`,
     * `ServerNav`
         * `Server`
     * `DirectMessageNav`
-        * `Friend`
+        * `User`
     * `FriendNav`
         * `User`
 
