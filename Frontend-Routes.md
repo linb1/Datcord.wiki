@@ -25,8 +25,6 @@ the `ServerNav` and `Server` components will not be rendered for `/`, `/signup`,
 ## If logged in:
 
 * `/@me`
-    * `ServerNav`
-        * `Server`
     * `DirectMessageNav`
         * `User`
     * `FriendNav`
@@ -36,7 +34,7 @@ the `ServerNav` and `Server` components will not be rendered for `/`, `/signup`,
     * `Chat`
         * `Message`
         * `MessageBox`
-* `/channels/:channelId`
+* `/channels/:serverId/:channelId`
     * `ChannelNav`
         * `Channel`
     * `Chat`
