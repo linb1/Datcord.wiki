@@ -48,6 +48,6 @@
 - `DELETE /api/memberships/:id` - removes a member from the server
 
 ### `friendships`
-- `GET /api/friendships/:id` - returns a friend of the user
+- `GET /api/friendships` - returns all friends of the user
 - `POST /api/friendships` - adds a new friend to the user
 - `DELETE /api/friendships/:id` - removes a friend from the user
